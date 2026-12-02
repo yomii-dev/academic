@@ -33,25 +33,17 @@
   <body>
     <div class="container">
       <div class="row mt-5 g-2" id="parent">
-        <a href="https://yomii-dev.github.io" class="col-1">
+        <a href="https://yomii-dev.github.io" class="col-1 ms-auto">
           <div
-            class="card text-ctp justify-content-center align-items-center h-100"
+            class="text-ctp text-end px-3 justify-content-center align-items-center h-100"
           >
             back
           </div>
         </a>
 
-        <div class="col-8">
+        <div class="col-12">
           <div class="card text-ctp p-3 justify-content-center h-100">
-            <h3>Web Dev Activities</h3>
-          </div>
-        </div>
-
-        <div class="col-3">
-          <div
-            class="card text-ctp p-3 justify-content-center align-items-center h-100"
-          >
-            <p>yes im too lazy to make this pretty atm</p>
+            <h3 class="m-0">Web Dev Activities</h3>
           </div>
         </div>
       </div>
@@ -74,15 +66,20 @@
           .then((subjects) => {
             subjects[subject].forEach((act) => {
               parentElement.innerHTML += `
-            <a
-              href="${subject}/${act.directory}/index.html"
-              class="col-12 col-md-6 col-lg-3"
-            >
-              <div class="card text-ctp p-3 h-100">
-                <h3>${act.title}</h3>
-              </div>
-            </a>
-            `;
+                <a
+                  href="${subject}/${act.directory}/index.html"
+                  class="col-12 col-md-6 col-lg-3 text-decoration-none"
+                >
+                  <div class="card text-ctp p-3 h-100 align-items-center">
+                    <h3>${act.title}</h3>
+                    <img
+                      class="w-50"
+                      src="https://api.qrserver.com/v1/create-qr-code/?margin=8&bgcolor=cad3f5&data=yomii-dev.github.io/academic/webdev-activities/${act.directory}"
+                      alt="${act.title} QR"
+                    />
+                  </div>
+                </a>
+                `;
             });
           });
       }
